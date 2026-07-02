@@ -1,0 +1,42 @@
+@use "helpers/index.scss" as *;
+
+.section {
+  position: relative;
+  padding-block: fluid(104, 60);
+  scroll-margin-top: 80px;
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 720px;
+    margin-bottom: fluid(44, 28);
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-family-mono);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+
+    &::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--color-border-strong);
+    }
+  }
+
+  &__title {
+    font-family: var(--font-family-display);
+    font-size: fluid(56, 32);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+  }
+}

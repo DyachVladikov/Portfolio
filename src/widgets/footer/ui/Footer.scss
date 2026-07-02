@@ -1,0 +1,47 @@
+@use "helpers/index.scss" as *;
+
+.footer {
+  border-top: var(--border);
+  background: var(--color-surface-1);
+  padding-block: fluid(36, 28);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+
+    @include mobile {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  &__copy,
+  &__made {
+    font-family: var(--font-family-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  &__socials {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__social {
+    @include flex-center;
+    @include square(38px);
+    border: var(--border);
+    border-radius: 50%;
+    color: var(--color-text-secondary);
+
+    @include hover {
+      color: var(--color-text-primary);
+      border-color: var(--color-border-strong);
+    }
+  }
+}

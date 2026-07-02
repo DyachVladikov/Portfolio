@@ -1,0 +1,133 @@
+@use "helpers/index.scss" as *;
+
+.about {
+  &__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    //gap: fluid(64, 36);
+    align-items: center;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: fluid(40, 28);
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  &__paragraph {
+    font-size: fluid(18, 15);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+
+    &:first-child {
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__visual {
+    display: flex;
+    justify-content: center;
+
+    @include tablet {
+      padding-top: fluid(40, 26);
+      order: -1;
+    }
+  }
+
+  &__showcase {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 4 / 5;
+
+    @include tablet {
+      max-width: 440px;
+    }
+
+    @include mobile {
+      max-width: 300px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(
+        52% 48% at 50% 42%,
+        rgba(255, 255, 255, 0.12),
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: 200;
+      bottom: 22px;
+      right: -45px;
+      width: 100%;
+      height: 110px;
+      background: black;
+      filter: blur(32px);
+
+      @include middle {
+        bottom: 0;
+      }
+
+      @include mobile {
+        bottom: -10px;
+        height: 100px;
+      }
+    }
+  }
+
+  &__photo {
+    position: absolute;
+    bottom: 7%;
+    //position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
+    object-position: 43% 50%;
+    filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.6));
+  }
+
+  &__react {
+    position: absolute;
+    z-index: 2;
+    left: 28%;
+    top: 71%;
+    width: 21%;
+    aspect-ratio: 1;
+    transform: translate(-60%, -124%) perspective(158px) rotateX(-6deg)
+      rotateY(-17deg) rotateZ(-23deg);
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.22),
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+  }
+
+  &__sparkle {
+    position: absolute;
+    z-index: 3;
+    top: 6%;
+    right: 10%;
+  }
+}

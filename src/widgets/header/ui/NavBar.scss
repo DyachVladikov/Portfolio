@@ -1,0 +1,57 @@
+@use "helpers/index.scss" as *;
+
+.nav-bar {
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: fluid(36, 20);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include tablet {
+      flex-direction: column;
+      gap: 22px;
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 6px;
+    font-family: var(--font-family-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--color-accent-primary);
+      scale: 0 1;
+      transform-origin: left;
+      transition: scale var(--transition-duration);
+    }
+
+    @include hover {
+      color: var(--color-text-primary);
+
+      &::after {
+        scale: 1 1;
+      }
+    }
+
+    &--active {
+      color: var(--color-text-primary);
+
+      &::after {
+        scale: 1 1;
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+@use "helpers/index.scss" as *;
+
+.react-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  &__svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.5));
+  }
+
+  &__nucleus {
+    fill: var(--color-text-primary);
+  }
+
+  &__orbit {
+    fill: none;
+    stroke: var(--color-text-primary);
+    stroke-width: 3;
+    opacity: 0.9;
+  }
+
+  &__electron {
+    fill: var(--color-white);
+  }
+
+  &__orbits {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: react-spin 8s linear infinite;
+  }
+}
+
+@keyframes react-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-logo__orbits {
+    animation: none;
+  }
+}

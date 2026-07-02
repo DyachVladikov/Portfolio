@@ -1,0 +1,89 @@
+@use "helpers/index.scss" as *;
+
+.contact {
+  &__lead {
+    max-width: 56ch;
+    margin-bottom: fluid(48, 32);
+    font-size: fluid(20, 16);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: fluid(20, 14);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    padding: fluid(24, 20);
+    border: var(--border);
+    border-radius: var(--border-radius-m);
+    background: radial-gradient(
+        130% 130% at 0% 0%,
+        rgba(255, 255, 255, 0.05),
+        transparent 55%
+      ),
+      var(--color-surface-1);
+    transition-property: border-color, transform;
+    transition-duration: var(--transition-duration);
+
+    @include hover {
+      border-color: var(--color-border-strong);
+      transform: translateY(-4px);
+
+      .contact__arrow {
+        transform: translate(3px, -3px);
+        color: var(--color-text-primary);
+      }
+    }
+  }
+
+  &__icon {
+    @include flex-center;
+    @include square(48px);
+    flex-shrink: 0;
+    border: var(--border);
+    border-radius: var(--border-radius-s);
+    background: var(--color-surface-2);
+    color: var(--color-text-primary);
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__label {
+    font-family: var(--font-family-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  &__value {
+    overflow: hidden;
+    font-size: fluid(16, 15);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--color-text-muted);
+    transition-property: transform, color;
+    transition-duration: var(--transition-duration);
+  }
+}

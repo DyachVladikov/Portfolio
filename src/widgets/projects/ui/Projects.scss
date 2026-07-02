@@ -1,0 +1,38 @@
+@use "helpers/index.scss" as *;
+
+.projects {
+  &__group {
+    & + & {
+      margin-top: fluid(80, 52);
+    }
+  }
+
+  &__subtitle {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: fluid(36, 24);
+    font-family: var(--font-family-mono);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--color-border-subtle);
+    }
+  }
+
+  &__deployed {
+    display: flex;
+    flex-direction: column;
+    gap: fluid(40, 28);
+  }
+
+  &__item {
+    min-width: 0;
+  }
+}
